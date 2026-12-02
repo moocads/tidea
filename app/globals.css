@@ -47,11 +47,10 @@
     text-wrap: balance;
   }
   .section-title {
-    max-width: 22ch;
     font-size: clamp(2rem, 4.2vw, 3.5rem);
     font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: 0.05em;
+    line-height: 1;
+    letter-spacing: 0;
     text-transform: uppercase;
     text-wrap: balance;
   }

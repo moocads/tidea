@@ -101,13 +101,12 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
         </div>
       </section>
 
-      <section className="section-space bg-[#e7edf8]">
-        <div className="page-shell grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-white"><Image alt={t("vacuumAlt")} className="object-contain" fill sizes="40vw" src="/images/tidea/eeafbb_237b9285ed3642418accddf4d45e5eb9~mv2.jpg" /></div>
-            <div className="relative mt-12 aspect-[4/5] overflow-hidden rounded-[28px] bg-white"><Image alt={t("accessoriesAlt")} className="object-cover" fill sizes="40vw" src="/images/tidea/eeafbb_11c06ee96c06417b97fb73832e959e2d~mv2.jpg" /></div>
+      <section className="bg-[#e7edf8]">
+        <div className="grid items-center gap-6 grid-cols-1 md:grid-cols-2">
+          <div className="py-0">
+          <video autoPlay loop muted playsInline className=" bg-white object-cover"><source src="/video/tidea-commercial.mp4" type="video/mp4" /></video>
           </div>
-          <div>
+          <div className="py-12 pl-8 text-left">
             <p className="eyebrow">{t("ourProducts")}</p>
             <h2 className="section-title mt-4">{t("collectionTitle")}</h2>
             <p className="lead-copy mt-6 text-black/70">{t("collectionBody")}</p>

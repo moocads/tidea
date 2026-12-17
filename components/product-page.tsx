@@ -1,5 +1,5 @@
 import Image from "next/image";
-import {getTranslations} from "next-intl/server";
+import {getLocale, getTranslations} from "next-intl/server";
 import { ChevronDown, Gauge, Zap } from "lucide-react";
 import type { ProductData } from "@/lib/content";
 import { ProductGallery } from "@/components/product-gallery";
@@ -9,6 +9,8 @@ import {
 } from "@/components/regional-purchase-panel";
 import { Reveal } from "@/components/reveal";
 import {Link} from "@/i18n/navigation";
+import {getSitePageUrl, TIDEA_ORIGIN} from "@/lib/site-config";
+import {serializeJsonLd} from "@/lib/utils";
 
 const runtimeStyles = {
   ECO: {
@@ -30,9 +32,39 @@ const runtimeStyles = {
 } as const;
 
 export async function ProductPage({ product }: { product: ProductData }) {
-  const t = await getTranslations("ProductUI");
+  const [t, locale] = await Promise.all([getTranslations("ProductUI"), getLocale()]);
+  const productUrl = getSitePageUrl(`/${product.slug}`, locale);
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `${productUrl}#product`,
+        name: product.title,
+        description: product.description,
+        model: product.model,
+        brand: {"@type": "Brand", name: "TIDEA"},
+        url: productUrl,
+        image: product.gallery.map((image) => new URL(image, TIDEA_ORIGIN).href),
+        additionalProperty: product.specs.map(({label, value}) => ({
+          "@type": "PropertyValue",
+          name: label,
+          value,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${productUrl}#breadcrumb`,
+        itemListElement: [
+          {"@type": "ListItem", position: 1, name: t("home"), item: getSitePageUrl("/", locale)},
+          {"@type": "ListItem", position: 2, name: product.model, item: productUrl},
+        ],
+      },
+    ],
+  };
   return (
     <main className="bg-white pb-16 pt-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(productJsonLd)}} />
       <section className="page-shell py-8 md:py-12">
         <nav aria-label={t("breadcrumbs")} className="mb-8 flex gap-2 text-sm text-black/55">
           <Link className="hover:text-[#567dbd]" href="/">{t("home")}</Link>

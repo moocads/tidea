@@ -5,6 +5,9 @@ import { TestimonialSection } from "@/components/sections/testimonial-section";
 import { TideaWordmark } from "@/components/shared/tidea-wordmark";
 import { ShoppingBag } from "lucide-react";
 import {Link} from "@/i18n/navigation";
+import {routing} from "@/i18n/routing";
+import {TIDEA_ORIGIN} from "@/lib/site-config";
+import {serializeJsonLd} from "@/lib/utils";
 
 const featureImages = [
   "/images/tidea/eeafbb_661262815c764a4d8ab35af4fc976f64~mv2.png",
@@ -12,6 +15,32 @@ const featureImages = [
   "/images/tidea/eeafbb_c7cce1e160a8468db4013514ffc82352~mv2.png",
   "/images/tidea/eeafbb_9ca44939ca81436dba1f2a79cc93ce05~mv2.png",
 ];
+
+const homeUrl = `${TIDEA_ORIGIN}/`;
+const organizationId = `${homeUrl}#organization`;
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "TIDEA Technology",
+      alternateName: "TIDEA",
+      url: homeUrl,
+      logo: `${TIDEA_ORIGIN}/images/tidea/451416_ede2202648b24e5086202d58fcdc170d~mv2.png`,
+      email: "support@tidea-tech.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      name: "TIDEA",
+      alternateName: "TIDEA Technology",
+      url: homeUrl,
+      inLanguage: routing.locales,
+      publisher: {"@id": organizationId},
+    },
+  ],
+};
 
 export default async function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -25,6 +54,7 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
   ];
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(homeJsonLd)}} />
       <section className="relative min-h-[760px] overflow-hidden">
         <video
           aria-label={t("heroAria")}

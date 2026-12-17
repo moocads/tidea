@@ -6,6 +6,8 @@ import type { ProductData } from "@/lib/content";
 import {getCollectionProducts} from "@/lib/localized-content";
 import { Reveal } from "@/components/reveal";
 import {Link} from "@/i18n/navigation";
+import {getSitePageUrl} from "@/lib/site-config";
+import {serializeJsonLd} from "@/lib/utils";
 
 const collectionCards: Record<ProductData["slug"], { image: string; position: string }> = {
   "tc-100": { image: "/images/tidea/collection/imgi_5_R1.png", position: "object-center" },
@@ -27,8 +29,20 @@ export default async function CollectionPage({params}: {params: Promise<{locale:
   const t = await getTranslations("Vacuums");
   const reasons = t.raw("reasons") as {title: string; body: string}[];
   const collectionProducts = getCollectionProducts(locale);
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${getSitePageUrl("/vacuums", locale)}#product-list`,
+    itemListElement: collectionProducts.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: product.title,
+      url: getSitePageUrl(`/${product.slug}`, locale),
+    })),
+  };
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(collectionJsonLd)}} />
       <section className="relative min-h-[690px] overflow-hidden">
         <Image alt={t("heroAlt")} className="object-cover" fill preload sizes="100vw" src="/images/tidea/eeafbb_591680091eac41fa9d0924a156fad624~mv2.jpg" />
         <div className="hero-overlay absolute inset-0" />

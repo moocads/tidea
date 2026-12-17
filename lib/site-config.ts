@@ -1,6 +1,20 @@
 // Single source of truth for site-wide constants. No magic strings in components.
 
+import {hasLocale} from "next-intl";
+import {getPathname} from "@/i18n/navigation";
+import {routing} from "@/i18n/routing";
+
 export const GA_PLACEHOLDER_ID = "GA_MEASUREMENT_ID";
+export const TIDEA_ORIGIN = "https://www.tidea-tech.com";
+
+export function getSitePageUrl(href: string, locale: string) {
+  const pathname = getPathname({
+    href,
+    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
+  });
+
+  return new URL(pathname, TIDEA_ORIGIN).href;
+}
 
 export const siteConfig = {
   name: "__SITE_NAME__",

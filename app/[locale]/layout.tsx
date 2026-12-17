@@ -55,6 +55,18 @@ export default async function RootLayout({
 
   return (
     <html className={ubuntu.variable} lang={locale}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag() { window.dataLayer.push(arguments); }
+              gtag('js', new Date());
+            `,
+          }}
+        />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PFSDR54B" />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
           <Suspense fallback={null}>

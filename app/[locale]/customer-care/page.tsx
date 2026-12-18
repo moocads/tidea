@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
 import Image from "next/image";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import { Download, MessageCircleQuestion, PackageSearch } from "lucide-react";
@@ -10,7 +11,7 @@ const tc100Manual = "https://www.tidea-tech.com/_files/ugd/eeafbb_e85a5e7e4a2646
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Support"});
-  return {title: t("meta")};
+  return {title: t("meta"), alternates: getSitePageAlternates("/customer-care", locale)};
 }
 
 export default async function SupportPage({params}: {params: Promise<{locale: string}>}) {

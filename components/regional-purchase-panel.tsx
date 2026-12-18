@@ -5,18 +5,21 @@ import {useLocale, useTranslations} from "next-intl";
 import type {ProductData} from "@/lib/content";
 import {
   formatProductPrice,
+  getLocaleRegion,
   getProductRegion,
   regionConfig,
 } from "@/lib/region";
-import {useRegion} from "@/components/region-provider";
 
 export function RegionalPrice({slug}: Pick<ProductData, "slug">) {
   const locale = useLocale();
-  const {region} = useRegion();
+  const {price, originalPrice} = getProductRegion(slug, getLocaleRegion(locale));
 
   return (
-    <p className="mt-6 text-2xl">
-      {formatProductPrice(slug, region, locale)}
+    <p className="mt-6 flex flex-wrap items-baseline gap-3 text-2xl">
+      {originalPrice !== undefined ? (
+        <del className="text-base text-black/60">{formatProductPrice(originalPrice, locale)}</del>
+      ) : null}
+      <span>{formatProductPrice(price, locale)}</span>
     </p>
   );
 }
@@ -27,7 +30,7 @@ export function RegionalPurchaseActions({
   status,
 }: Pick<ProductData, "manualUrl" | "slug" | "status">) {
   const t = useTranslations("ProductUI");
-  const {region} = useRegion();
+  const region = getLocaleRegion(useLocale());
   const regionalProduct = getProductRegion(slug, region);
 
   return (

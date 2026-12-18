@@ -6,6 +6,7 @@ import {ArrowLeft, ArrowRight} from "lucide-react";
 import {FormStatusMessage, type FormStatus} from "@/components/form-status-message";
 import {TurnstileWidget} from "@/components/turnstile-widget";
 import {Link} from "@/i18n/navigation";
+import {getLocaleLanguage} from "@/i18n/routing";
 import {submitForm} from "@/lib/form-submissions";
 
 type FormMessage = FormStatus | null;
@@ -16,7 +17,7 @@ function formValue(data: FormData, name: string): string {
 
 export function ContactForm() {
   const t = useTranslations("Forms");
-  const locale = useLocale() === "fr" ? "fr" : "en";
+  const locale = getLocaleLanguage(useLocale());
   const [message, setMessage] = useState<FormMessage>(null);
   const [submitting, setSubmitting] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -98,7 +99,7 @@ export function ContactForm() {
 
 export function PartnershipForm() {
   const t = useTranslations("Forms");
-  const locale = useLocale() === "fr" ? "fr" : "en";
+  const locale = getLocaleLanguage(useLocale());
   const [step, setStep] = useState(1);
   const [message, setMessage] = useState<FormMessage>(null);
   const [submitting, setSubmitting] = useState(false);

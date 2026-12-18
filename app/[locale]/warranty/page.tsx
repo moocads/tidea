@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import { Search, Smile, Tag } from "lucide-react";
 import {Link} from "@/i18n/navigation";
+import {getLocaleLanguage} from "@/i18n/routing";
 import {FrenchWarrantyTerms} from "@/lib/legal-translations";
 
 const cardIcons = [Tag, Search, Smile];
@@ -9,7 +11,7 @@ const cardIcons = [Tag, Search, Smile];
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Warranty"});
-  return {title: t("meta")};
+  return {title: t("meta"), alternates: getSitePageAlternates("/warranty", locale)};
 }
 
 export default async function WarrantyPage({params}: {params: Promise<{locale: string}>}) {
@@ -82,7 +84,7 @@ export default async function WarrantyPage({params}: {params: Promise<{locale: s
             {t("fullTerms")}
           </summary>
           <div className="mt-6 bg-[#f5f5f5] p-6 text-base leading-[1.65] [&>*+*]:mt-4 md:p-12">
-            {locale === "fr" ? <FrenchWarrantyTerms /> : <>
+            {getLocaleLanguage(locale) === "fr" ? <FrenchWarrantyTerms /> : <>
             <h2 className="text-xl font-semibold leading-[1.25] text-[#567dbd]">{t("limitedTitle")}</h2>
             <p>
               This appliance is covered by a 12-month limited warranty from the date of purchase. If this product has any faults, you also have statutory rights as a buyer. These statutory rights are not restricted in any way by the warranty described below.

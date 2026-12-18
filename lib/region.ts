@@ -2,9 +2,6 @@ import type {ProductData} from "@/lib/content";
 
 export type Region = "CA" | "US";
 
-export const REGION_COOKIE = "tidea-region";
-export const DETECTED_REGION_COOKIE = "tidea-detected-region";
-
 export const regionConfig: Record<
   Region,
   {
@@ -27,16 +24,17 @@ export const regionConfig: Record<
 
 const productRegions: Record<
   ProductData["slug"],
-  Record<Region, {price: number; walmartUrl?: string}>
+  Record<Region, {price: number; originalPrice?: number; walmartUrl?: string}>
 > = {
   "tc-100": {
     CA: {
-      price: 299.99,
+      price: 79.99,
+      originalPrice: 199.00,
       walmartUrl:
         "https://www.walmart.ca/en/ip/TIDEA-TC-100-Cordless-Stick-Vacuum-Cleaner-Lightweight-Vacuum-45-min-runtime-Digital-Display-Designed-for-Floor-Carpet-Pet-Hair/75QWA96EWP41",
     },
     US: {
-      price: 299.99,
+      price: 199.99,
       walmartUrl:
         "https://www.walmart.com/ip/TIDEA-TC-100-Cordless-Stick-Vacuum-Cleaner-Lightweight-Vacuum-50-min-runtime-Digital-Display-Designed-for-Floor-Carpet-Pet-Hair/21053313590",
     },
@@ -51,8 +49,8 @@ const productRegions: Record<
   },
 };
 
-export function isRegion(value: string | undefined): value is Region {
-  return value === "CA" || value === "US";
+export function getLocaleRegion(locale: string): Region {
+  return locale.endsWith("-CA") ? "CA" : "US";
 }
 
 export function getProductRegion(
@@ -62,16 +60,10 @@ export function getProductRegion(
   return productRegions[slug][region];
 }
 
-export function formatProductPrice(
-  slug: ProductData["slug"],
-  region: Region,
-  locale: string,
-) {
-  const {price} = getProductRegion(slug, region);
-  const {currency} = regionConfig[region];
-  const numberLocale = locale === "fr" ? "fr-CA" : region === "CA" ? "en-CA" : "en-US";
+export function formatProductPrice(price: number, locale: string) {
+  const {currency} = regionConfig[getLocaleRegion(locale)];
 
-  return new Intl.NumberFormat(numberLocale, {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     currencyDisplay: "code",

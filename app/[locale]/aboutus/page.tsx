@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
 import { Lightbulb, PackageCheck, Sparkles, Waypoints } from "lucide-react";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 
@@ -7,7 +8,7 @@ const valueIcons = [Waypoints, Lightbulb, PackageCheck, Sparkles];
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "About"});
-  return {title: t("meta")};
+  return {title: t("meta"), alternates: getSitePageAlternates("/aboutus", locale)};
 }
 
 export default async function AboutPage({params}: {params: Promise<{locale: string}>}) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
 import Image from "next/image";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import { PartnershipForm } from "@/components/forms";
@@ -6,7 +7,7 @@ import { PartnershipForm } from "@/components/forms";
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Partnership"});
-  return {title: t("meta")};
+  return {title: t("meta"), alternates: getSitePageAlternates("/partnership", locale)};
 }
 
 export default async function PartnershipPage({params}: {params: Promise<{locale: string}>}) {

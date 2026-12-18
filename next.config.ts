@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+      { source: "/fr/:path*", destination: "/ca/fr/:path*", permanent: true },
       { source: "/productx5", destination: "/tc-100", statusCode: 301 },
       { source: "/cordless-stick-vaccum", destination: "/vacuums", statusCode: 301 },
       { source: "/cordless-stick-vaccum-1", destination: "/vacuums", statusCode: 301 },

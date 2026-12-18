@@ -1,3 +1,4 @@
+import {getLocaleLanguage} from "@/i18n/routing";
 import {collectionProducts, products, type ProductData} from "@/lib/content";
 
 const frenchProducts: Record<ProductData["slug"], ProductData> = {
@@ -227,7 +228,7 @@ const frenchProducts: Record<ProductData["slug"], ProductData> = {
 };
 
 export function getProducts(locale: string): Record<ProductData["slug"], ProductData> {
-  return locale === "fr" ? frenchProducts : products;
+  return getLocaleLanguage(locale) === "fr" ? frenchProducts : products;
 }
 
 export function getCollectionProducts(locale: string): ProductData[] {

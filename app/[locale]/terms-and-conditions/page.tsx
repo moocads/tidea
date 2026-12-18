@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
+import {getLocaleLanguage} from "@/i18n/routing";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import { LegalPageSection, type LegalSection } from "@/components/sections/legal-page-section";
 import {termsSectionsFr} from "@/lib/legal-translations";
@@ -6,7 +8,7 @@ import {termsSectionsFr} from "@/lib/legal-translations";
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Legal"});
-  return {title: t("termsTitle")};
+  return {title: t("termsTitle"), alternates: getSitePageAlternates("/terms-and-conditions", locale)};
 }
 
 const sections: LegalSection[] = [
@@ -68,5 +70,5 @@ export default async function TermsPage({params}: {params: Promise<{locale: stri
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Legal");
-  return <main className="pb-16 pt-16"><LegalPageSection lastUpdated={t("date")} lastUpdatedLabel={t("lastUpdatedLabel")} sections={locale === "fr" ? termsSectionsFr : sections} title={t("termsTitle")} /></main>;
+  return <main className="pb-16 pt-16"><LegalPageSection lastUpdated={t("date")} lastUpdatedLabel={t("lastUpdatedLabel")} sections={getLocaleLanguage(locale) === "fr" ? termsSectionsFr : sections} title={t("termsTitle")} /></main>;
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
+import {getLocaleLanguage} from "@/i18n/routing";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import { LegalPageSection, type LegalSection } from "@/components/sections/legal-page-section";
 import {privacySectionsFr} from "@/lib/legal-translations";
@@ -6,7 +8,7 @@ import {privacySectionsFr} from "@/lib/legal-translations";
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Legal"});
-  return {title: t("privacyTitle")};
+  return {title: t("privacyTitle"), alternates: getSitePageAlternates("/privacy-policy", locale)};
 }
 
 const sections: LegalSection[] = [
@@ -68,5 +70,5 @@ export default async function PrivacyPolicyPage({params}: {params: Promise<{loca
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Legal");
-  return <main className="pb-16 pt-16"><LegalPageSection lastUpdated={t("date")} lastUpdatedLabel={t("lastUpdatedLabel")} sections={locale === "fr" ? privacySectionsFr : sections} title={t("privacyTitle")} /></main>;
+  return <main className="pb-16 pt-16"><LegalPageSection lastUpdated={t("date")} lastUpdatedLabel={t("lastUpdatedLabel")} sections={getLocaleLanguage(locale) === "fr" ? privacySectionsFr : sections} title={t("privacyTitle")} /></main>;
 }

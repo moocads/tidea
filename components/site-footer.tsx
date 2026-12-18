@@ -6,11 +6,12 @@ import {FormEvent, useState} from "react";
 import {FormStatusMessage, type FormStatus} from "@/components/form-status-message";
 import {TurnstileWidget} from "@/components/turnstile-widget";
 import {Link} from "@/i18n/navigation";
+import {getLocaleLanguage} from "@/i18n/routing";
 import {submitForm} from "@/lib/form-submissions";
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
-  const locale = useLocale() === "fr" ? "fr" : "en";
+  const locale = getLocaleLanguage(useLocale());
   const [message, setMessage] = useState<FormStatus | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");

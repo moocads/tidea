@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {getSitePageAlternates} from "@/lib/site-config";
 import Image from "next/image";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import { ContactForm } from "@/components/forms";
@@ -7,7 +8,7 @@ import {Link} from "@/i18n/navigation";
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Contact"});
-  return {title: t("meta")};
+  return {title: t("meta"), alternates: getSitePageAlternates("/contact-us", locale)};
 }
 
 export default async function ContactPage({params}: {params: Promise<{locale: string}>}) {

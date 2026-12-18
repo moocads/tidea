@@ -6,7 +6,7 @@ import type { ProductData } from "@/lib/content";
 import {getCollectionProducts} from "@/lib/localized-content";
 import { Reveal } from "@/components/reveal";
 import {Link} from "@/i18n/navigation";
-import {getSitePageUrl} from "@/lib/site-config";
+import {getSitePageAlternates, getSitePageUrl} from "@/lib/site-config";
 import {serializeJsonLd} from "@/lib/utils";
 
 const collectionCards: Record<ProductData["slug"], { image: string; position: string }> = {
@@ -20,7 +20,7 @@ const reasonIcons = [Gauge, Sparkles, ShieldCheck];
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: "Vacuums"});
-  return {title: t("meta")};
+  return {title: t("meta"), alternates: getSitePageAlternates("/vacuums", locale)};
 }
 
 export default async function CollectionPage({params}: {params: Promise<{locale: string}>}) {

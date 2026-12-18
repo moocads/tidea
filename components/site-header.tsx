@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import {useRouter} from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import {Link, usePathname, useRouter} from "@/i18n/navigation";
-import {useRegion} from "@/components/region-provider";
-import {regionConfig, type Region} from "@/lib/region";
+import {getPathname, Link, usePathname} from "@/i18n/navigation";
+import {getLocaleRegion, regionConfig, type Region} from "@/lib/region";
 import { EASE_OUT } from "@/lib/motion";
 
 function isCurrent(pathname: string, href: string) {
@@ -20,17 +20,16 @@ function RegionControls({mobile = false}: {mobile?: boolean}) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
-  const {region, setRegion} = useRegion();
+  const region = getLocaleRegion(locale);
   const [regionOpen, setRegionOpen] = useState(false);
   const regions: Region[] = ["CA", "US"];
 
   function selectRegion(nextRegion: Region) {
-    setRegion(nextRegion);
     setRegionOpen(false);
+    if (nextRegion === region) return;
 
-    if (nextRegion === "US" && locale === "fr") {
-      router.replace(pathname, {locale: "en"});
-    }
+    const target = getPathname({href: pathname, locale: nextRegion === "US" ? "en-US" : "en-CA"});
+    router.replace(`${target}${window.location.search}${window.location.hash}`, {scroll: false});
   }
 
   return (
@@ -83,18 +82,18 @@ function RegionControls({mobile = false}: {mobile?: boolean}) {
       {region === "CA" ? (
         <div aria-label={t("language")} className="flex min-h-10 items-center rounded-full border border-black/10 bg-white/70 p-1 text-xs font-semibold">
           <Link
-            aria-current={locale === "en" ? "page" : undefined}
-            className={`rounded-full px-3 py-2 transition ${locale === "en" ? "bg-brand-600 text-white" : "hover:bg-white"}`}
+            aria-current={locale === "en-CA" ? "page" : undefined}
+            className={`rounded-full px-3 py-2 transition ${locale === "en-CA" ? "bg-brand-600 text-white" : "hover:bg-white"}`}
             href={pathname}
-            locale="en"
+            locale="en-CA"
           >
             EN
           </Link>
           <Link
-            aria-current={locale === "fr" ? "page" : undefined}
-            className={`rounded-full px-3 py-2 transition ${locale === "fr" ? "bg-brand-600 text-white" : "hover:bg-white"}`}
+            aria-current={locale === "fr-CA" ? "page" : undefined}
+            className={`rounded-full px-3 py-2 transition ${locale === "fr-CA" ? "bg-brand-600 text-white" : "hover:bg-white"}`}
             href={pathname}
-            locale="fr"
+            locale="fr-CA"
           >
             FR
           </Link>

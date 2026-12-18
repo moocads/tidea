@@ -5,10 +5,10 @@ import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getMessages, getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {Suspense} from "react";
-import {RegionBoundary} from "@/components/region-boundary";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import {routing} from "@/i18n/routing";
+import {getSitePageAlternates, TIDEA_ORIGIN} from "@/lib/site-config";
 
 const ubuntu = Ubuntu({
   subsets: ["latin"],
@@ -31,13 +31,10 @@ export async function generateMetadata({
   const t = await getTranslations({locale, namespace: "Metadata"});
 
   return {
-    metadataBase: new URL("https://www.tidea-tech.com"),
+    metadataBase: new URL(TIDEA_ORIGIN),
     title: {default: t("title"), template: "%s | TIDEA"},
     description: t("description"),
-    alternates: {
-      canonical: locale === "en" ? "/" : `/${locale}`,
-      languages: {en: "/", fr: "/fr", "x-default": "/"},
-    },
+    alternates: getSitePageAlternates("/", locale),
   };
 }
 
@@ -70,11 +67,9 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <Suspense fallback={null}>
-            <RegionBoundary>
-              <SiteHeader />
-              {children}
-              <SiteFooter />
-            </RegionBoundary>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
           </Suspense>
         </NextIntlClientProvider>
       </body>

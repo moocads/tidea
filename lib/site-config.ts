@@ -16,6 +16,16 @@ export function getSitePageUrl(href: string, locale: string) {
   return new URL(pathname, TIDEA_ORIGIN).href;
 }
 
+export function getSitePageAlternates(href: string, locale: string) {
+  return {
+    canonical: getSitePageUrl(href, locale),
+    languages: Object.fromEntries([
+      ...routing.locales.map((variant) => [variant, getSitePageUrl(href, variant)]),
+      ["x-default", getSitePageUrl(href, routing.defaultLocale)],
+    ]),
+  };
+}
+
 export const siteConfig = {
   name: "__SITE_NAME__",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

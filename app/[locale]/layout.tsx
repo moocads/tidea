@@ -5,9 +5,12 @@ import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getMessages, getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {Suspense} from "react";
+import {OpenAIPageViews} from "@/components/openai-page-views";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import {getPathname} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
+import {products} from "@/lib/content";
 import {getSitePageAlternates, TIDEA_ORIGIN} from "@/lib/site-config";
 
 const ubuntu = Ubuntu({
@@ -49,10 +52,32 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
+  const productPaths = Object.keys(products).map((slug) =>
+    getPathname({href: `/${slug}`, locale}),
+  );
 
   return (
     <html className={ubuntu.variable} lang={locale}>
       <head>
+        <script
+          id="openai-measurement-pixel"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+                w.oaiq("init", {pixelId: "F5bitTqQvQwXEDcZVrafbJ", debug: true});
+              })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+            `,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -67,6 +92,7 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <Suspense fallback={null}>
+            <OpenAIPageViews productPaths={productPaths} />
             <SiteHeader />
             {children}
             <SiteFooter />

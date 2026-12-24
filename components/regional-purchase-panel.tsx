@@ -40,6 +40,13 @@ export function RegionalPurchaseActions({
           <a
             className="button-primary"
             href={regionalProduct.walmartUrl}
+            onClick={() => {
+              if (region === "CA") {
+                window.oaiq?.("measure", "custom", {type: "custom"}, {
+                  custom_event_name: "walmart_click",
+                });
+              }
+            }}
             rel="noreferrer"
             target="_blank"
           >

@@ -28,7 +28,7 @@ const productRegions: Record<
 > = {
   "tc-100": {
     CA: {
-      price: 79.99,
+      price: 71.99,
       originalPrice: 199.00,
       walmartUrl:
         "https://www.walmart.ca/en/ip/TIDEA-TC-100-Cordless-Stick-Vacuum-Cleaner-Lightweight-Vacuum-45-min-runtime-Digital-Display-Designed-for-Floor-Carpet-Pet-Hair/75QWA96EWP41",
